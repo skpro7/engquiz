@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinnacle Quiz - SSC English Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <button class="theme-btn" data-theme="default">Default</button>
+        <button class="theme-btn" data-theme="dark">Dark</button>
+        <button class="theme-btn" data-theme="blue">Blue</button>
+        <button class="theme-btn" data-theme="green">Green</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Pinnacle Quiz Logo" class="logo">
+            <h1>Pinnacle Quiz</h1>
+            <span class="subtitle">SSC English 7th Edition</span>
+        </div>
+        <div class="user-info">
+            <div class="stats">
+                <span><i class="fas fa-chart-line"></i> Overall Progress</span>
+                <div class="progress-container">
+                    <div class="progress-bar" id="overall-progress"></div>
+                    <span class="progress-text" id="overall-percentage">0%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar with Subjects/Topics -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-book"></i> Topics</h2>
+                <button class="reset-btn" id="reset-all-btn">
+                    <i class="fas fa-redo"></i> Hard Reset All
+                </button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="topic-search" placeholder="Search topics...">
+            </div>
+            
+            <div class="topics-list" id="topics-container">
+                <!-- Topics will be dynamically loaded here -->
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topic Details View -->
+            <section class="topic-details" id="topic-details">
+                <div class="topic-header">
+                    <h2 id="topic-title">Select a Topic</h2>
+                    <div class="topic-stats">
+                        <span class="stat"><i class="fas fa-question-circle"></i> <span id="total-questions">0</span> Questions</span>
+                        <span class="stat"><i class="fas fa-check-circle"></i> <span id="completed-questions">0</span> Completed</span>
+                        <span class="stat"><i class="fas fa-percentage"></i> <span id="topic-percentage">0%</span></span>
+                    </div>
+                </div>
+                
+                <div class="topic-progress">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="topic-progress-bar"></div>
+                        <span class="progress-text" id="topic-progress-text">0%</span>
+                    </div>
+                    <button class="reset-btn" id="reset-topic-btn">
+                        <i class="fas fa-redo"></i> Reset Topic
+                    </button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="start-quiz-btn">
+                        <i class="fas fa-play"></i> Start Quiz
+                    </button>
+                    <button class="btn btn-secondary" id="review-notes-btn">
+                        <i class="fas fa-book-open"></i> Study Notes
+                    </button>
+                    <button class="btn btn-warning" id="wrong-questions-btn" disabled>
+                        <i class="fas fa-exclamation-circle"></i> Attempt Wrong Questions (<span id="wrong-count">0</span>)
+                    </button>
+                </div>
+                
+                <!-- Quiz Interface -->
+                <div class="quiz-container" id="quiz-container" style="display: none;">
+                    <div class="quiz-header">
+                        <h3 id="quiz-title">Quiz</h3>
+                        <div class="quiz-meta">
+                            <span class="quiz-info">Question <span id="current-question">1</span> of <span id="total-quiz-questions">0</span></span>
+                            <span class="timer"><i class="fas fa-clock"></i> Time: <span id="quiz-timer">00:00</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card" id="question-card">
+                        <div class="question-text" id="question-text"></div>
+                        <div class="options-container" id="options-container"></div>
+                        
+                        <div class="quiz-navigation">
+                            <button class="btn btn-secondary" id="prev-btn">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button class="btn btn-primary" id="next-btn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="btn btn-success" id="submit-quiz-btn">
+                                <i class="fas fa-paper-plane"></i> Submit Quiz
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-progress">
+                        <div class="progress-dots" id="progress-dots"></div>
+                    </div>
+                </div>
+                
+                <!-- Results View -->
+                <div class="results-container" id="results-container" style="display: none;">
+                    <div class="results-header">
+                        <h3><i class="fas fa-trophy"></i> Quiz Results</h3>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <span id="score-percentage">0%</span>
+                            </div>
+                            <div class="score-details">
+                                <p><i class="fas fa-check text-success"></i> Correct: <span id="correct-count">0</span></p>
+                                <p><i class="fas fa-times text-danger"></i> Wrong: <span id="wrong-results-count">0</span></p>
+                                <p><i class="fas fa-clock text-warning"></i> Time: <span id="time-taken">00:00</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="review-answers-btn">
+                            <i class="fas fa-list-check"></i> Review Answers
+                        </button>
+                        <button class="btn btn-warning" id="retry-wrong-btn">
+                            <i class="fas fa-exclamation-circle"></i> Retry Wrong Questions
+                        </button>
+                        <button class="btn btn-secondary" id="back-to-topic-btn">
+                            <i class="fas fa-arrow-left"></i> Back to Topic
+                        </button>
+                    </div>
+                    
+                    <div class="answers-review" id="answers-review" style="display: none;">
+                        <h4>Detailed Review</h4>
+                        <div id="review-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Study Notes View -->
+                <div class="notes-container" id="notes-container" style="display: none;">
+                    <div class="notes-header">
+                        <h3><i class="fas fa-book-open"></i> Study Notes</h3>
+                        <button class="btn btn-secondary" id="back-from-notes-btn">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+                    <div class="notes-content" id="notes-content">
+                        <!-- Notes will be loaded here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Statistics Panel -->
+            <section class="stats-panel">
+                <h3><i class="fas fa-chart-bar"></i> Progress Overview</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary">
+                            <i class="fas fa-check-square"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="total-completed">0</h4>
+                            <p>Questions Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="accuracy-rate">0%</h4>
+                            <p>Accuracy Rate</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="total-time">0m</h4>
+                            <p>Total Time Spent</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="total-wrong">0</h4>
+                            <p>Wrong Answers</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="completion-chart">
+                    <h4>Topic Completion</h4>
+                    <div class="chart-container">
+                        <canvas id="completion-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PDF Upload Modal (for admin) -->
+    <div class="modal" id="pdf-upload-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-upload"></i> Upload PDF</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Upload your PDF to extract questions. The PDF should have questions in the format shown in the sample.</p>
+                <input type="file" id="pdf-file" accept=".pdf">
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancel-upload">Cancel</button>
+                    <button class="btn btn-primary" id="process-pdf">Process PDF</button>
+                </div>
+                <div class="upload-progress" id="upload-progress" style="display: none;">
+                    <div class="progress-text">Processing PDF...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="pdf-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Pinnacle Quiz &copy; 2023 - SSC English 7th Edition Practice Tool</p>
+        <p>Designed for effective exam preparation</p>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
